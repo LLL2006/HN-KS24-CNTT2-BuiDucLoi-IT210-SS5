@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main-layout}">
+
+<body>
+
+<div layout:fragment="content">
+
+    <h2>🔥 Thực đơn ưu đãi</h2>
+
+    <!-- 🚨 Bẫy dữ liệu -->
+    <div th:if="${#lists.isEmpty(dishes)}">
+        <p style="color:red">
+            Hiện chưa có chương trình ưu đãi, quý khách vui lòng quay lại sau!
+        </p>
+    </div>
+
+    <!-- Danh sách -->
+    <table border="1" th:unless="${#lists.isEmpty(dishes)}">
+        <tr>
+            <th>Tên món</th>
+            <th>Giá gốc</th>
+            <th>Giảm (%)</th>
+            <th>Giá sau giảm</th>
+            <th></th>
+        </tr>
+
+        <tr th:each="dish : ${dishes}">
+
+            <td th:text="${dish.name}">Tên món</td>
+
+            <td th:text="${#numbers.formatDecimal(dish.originalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                50.000 VNĐ
+            </td>
+
+            <td th:text="${dish.discountPercent} + '%'">0%</td>
+
+            <!-- 🔥 Tính toán trực tiếp trên View -->
+            <td th:text="${#numbers.formatDecimal(dish.originalPrice * (100 - dish.discountPercent) / 100, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                40.000 VNĐ
+            </td>
+
+            <!-- 🎯 HOT DEAL -->
+            <td>
+                <span th:if="${dish.discountPercent > 20}"
+                      style="color:red; font-weight:bold;">
+                    HOT DEAL
+                </span>
+            </td>
+
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

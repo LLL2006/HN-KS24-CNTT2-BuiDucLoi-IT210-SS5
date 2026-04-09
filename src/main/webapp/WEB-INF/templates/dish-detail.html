@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Chi tiết món ăn</h2>
+
+<p>
+    Tên:
+    <span th:text="${dish.name}">Phở bò</span>
+</p>
+
+<p>
+    Giá:
+    <span th:text="${dish.price}">50000</span>
+</p>
+
+<a th:href="@{/bai5/menu}">Quay lại</a>
+
+</body>
+</html>

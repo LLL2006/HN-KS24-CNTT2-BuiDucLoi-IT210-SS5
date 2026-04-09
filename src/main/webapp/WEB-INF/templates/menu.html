@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Menu</h2>
+
+<ul>
+    <li>
+        Phở bò - 50000đ
+        <a href="/bai5/dish/1"
+           th:href="@{|/bai5/dish/${dish.id}|}">Xem</a>
+    </li>
+
+    <!-- Data thật -->
+    <li th:each="dish : ${dishes}">
+        <span th:text="${dish.name}">Tên món</span> -
+        <span th:text="${dish.price}">0</span> đ
+
+        <a th:href="@{|/bai5/dish/${dish.id}|}">Xem</a>
+    </li>
+</ul>
+
+</body>
+</html>
